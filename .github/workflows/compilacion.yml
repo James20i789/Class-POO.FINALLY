@@ -1,0 +1,73 @@
+name: Compilación y publicación
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    name: Pruebas en ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Compilar desde cero y probar el JAR
+        run: ant clean test
+      - name: Calcular la suma SHA-256
+        if: runner.os == 'Linux' && startsWith(github.ref, 'refs/tags/v')
+        working-directory: dist
+        run: sha256sum class-poo-finally.jar > class-poo-finally.jar.sha256
+      - name: Guardar el JAR verificado
+        if: runner.os == 'Linux' && startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: class-poo-finally
+          path: |
+            dist/class-poo-finally.jar
+            dist/class-poo-finally.jar.sha256
+          if-no-files-found: error
+
+  publicar:
+    name: Publicar en GitHub Releases
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: verificar
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: publicar-${{ github.ref }}
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: class-poo-finally
+      - name: Verificar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          sha256sum --check class-poo-finally.jar.sha256
+          if borrador=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq '.isDraft'); then
+            if [[ "$borrador" == true ]]; then
+              gh release upload "$GITHUB_REF_NAME" class-poo-finally.jar class-poo-finally.jar.sha256 --clobber
+              gh release edit "$GITHUB_REF_NAME" --draft=false
+            fi
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+              class-poo-finally.jar class-poo-finally.jar.sha256
+          fi
