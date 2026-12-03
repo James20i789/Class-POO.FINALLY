@@ -16,6 +16,6 @@ Para compilar desde el código fuente y ejecutar las pruebas, usa `ant clean tes
 
 <a href="https://github.com/James20i789"><img src="https://avatars.githubusercontent.com/u/197356014?v=4" width="64" height="64" alt="Avatar de James Rios"></a>
 
-© 2026 **James Rios** · Desarrollo del proyecto base del curso de Programación Orientada a Objetos I.
+© 2026 **James Rios** · Desarrollo del proyecto base del curso de Programación Orientada a Objetos I - POO.
 
 Programador en desarrollo · [@James20i789 en GitHub](https://github.com/James20i789) · [Instagram](https://www.instagram.com/jamechouu.rs__/) · [Facebook](https://web.facebook.com/james.alfredo.3979489/)
