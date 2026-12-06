@@ -30,3 +30,10 @@ Para compilar desde el código fuente y ejecutar las pruebas, usa `ant clean tes
 </table>
 
 <sub>© 2026 James Rios</sub>
+---
+
+<div align="center">
+
+⭐ Si este proyecto te resulta útil, no olvides dejar una estrella en el repositorio.
+
+</div>
