@@ -21,8 +21,8 @@ Para compilar desde el código fuente y ejecutar las pruebas, usa `ant clean tes
     </td>
     <td valign="middle">
       <strong><code> JamesRios</code></strong><br>
-     Programador en formación <strong> | Desarrollo del proyecto base del curso de Programación Orientada a Objetos
-       Laboratorio</strong>.
+     Programador en formación <strong> | Desarrollo del proyecto base del curso de Programación Orientada a Objetos -
+       EJERCICIOS DE LABORATORIO </strong>.
       <br><br>
       <a href="https://github.com/James20i789">@James20i789</a> · <a href="https://www.instagram.com/jamechouu.rs__/">Instagram</a> · <a href="https://web.facebook.com/james.alfredo.3979489/">Facebook</a>
     </td>
